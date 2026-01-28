@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "web assistant",
+  "version": "1.0.0",
+  "description": "A web assistant used for web automation",
+  "icons": {
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "128": "icons/icon-128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "src/sidebar/index.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "permissions": ["storage", "activeTab", "sidePanel"],
+  "host_permissions": ["<all_urls>"]
+}
